@@ -54,6 +54,20 @@ NAME                         READY   STATUS    RESTARTS   AGE
 wordpress-mariadb-0          1/1     Running   0          26h
 wordpress-686f49b956-686ml   1/1     Running   0          26h
 
+veselchak@debian:~/belhard-final$ k3s kubectl get pods -A
+NAMESPACE     NAME                                      READY   STATUS      RESTARTS      AGE
+kube-system   helm-install-traefik-crd-fgnx2            0/1     Completed   0             31h
+kube-system   helm-install-traefik-dsmxj                0/1     Completed   2             31h
+kube-system   svclb-traefik-aacd59f3-mpcp8              2/2     Running     2 (27h ago)   28h
+kube-system   traefik-7cd4fcff68-p2kzx                  1/1     Running     1 (27h ago)   28h
+kube-system   coredns-b96499967-zjx2d                   1/1     Running     1 (27h ago)   31h
+kube-system   local-path-provisioner-7b7dc8d6f5-qhbvk   1/1     Running     2 (27h ago)   31h
+kube-system   metrics-server-668d979685-4qdx6           1/1     Running     2 (27h ago)   31h
+kube-system   svclb-traefik-aacd59f3-xld2m              2/2     Running     2             27h
+kube-system   svclb-wordpress-31d84060-qn8zt            0/2     Pending     0             26h
+kube-system   svclb-wordpress-31d84060-2nc5b            0/2     Pending     0             26h
+wordpress     wordpress-mariadb-0                       1/1     Running     0             26h
+wordpress     wordpress-686f49b956-686ml                1/1     Running     0             26h
 
 sudo k3s kubectl get pods -n wordpress (на besureman.ru):
 
