@@ -72,4 +72,20 @@ wordpress     wordpress-686f49b956-686ml                1/1     Running     0   
 sudo k3s kubectl get pods -n wordpress (на besureman.ru):
 
 
+k3s kubectl get replicaset -n wordpress
+NAME                   DESIRED   CURRENT   READY   AGE
+wordpress-686f49b956   1         1         1       3d3h
+
+Увеличил количество реплик
+k3s kubectl scale --replicas=2 deployment/wordpress -n wordpress
+
+k3s kubectl get replicaset -n wordpress
+NAME                   DESIRED   CURRENT   READY   AGE
+wordpress-686f49b956   2         2         2       3d3h
+
+k3s kubectl get pods -n wordpress
+NAME                         READY   STATUS    RESTARTS      AGE
+wordpress-mariadb-0          1/1     Running   0             3d3h
+wordpress-686f49b956-686ml   1/1     Running   1 (33h ago)   3d3h
+wordpress-686f49b956-6h4mc   1/1     Running   0             41s
 
