@@ -4,20 +4,22 @@
 
 
 Установил k3s на inteliventi.com через k3sup:
-k3sup install --ip 146.19.233.207 --user user
+`k3sup install --ip 146.19.233.207 --user user`
 
 Установил k3s на besureman.ru через k3sup:
-k3sup install --ip 193.43.147.23 --user user
+`k3sup install --ip 193.43.147.23 --user user`
 
 Присоединил inteliventi к besureman:
-k3sup join --user user --server-ip 193.43.147.23  --ip 146.19.233.207
+`k3sup join --user user --server-ip 193.43.147.23  --ip 146.19.233.207`
 
 Установил helm на besureman и sergkharkin:
+{{{
 curl https://baltocdn.com/helm/signing.asc | sudo apt-key add -
 sudo apt-get install apt-transport-https --yes
 echo "deb https://baltocdn.com/helm/stable/debian/ all main" | sudo tee /etc/apt/sources.list.d/helm-stable-debian.list
 sudo apt-get update
 sudo apt-get install helm
+}}}
 
 veselchak@debian:~/belhard-final$ helm list -A
 NAME       	NAMESPACE  	REVISION	UPDATED                                	STATUS  	CHART                	APP VERSION
