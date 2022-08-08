@@ -21,23 +21,27 @@ sudo apt-get update
 sudo apt-get install helm
 ```
 
-veselchak@debian:~/belhard-final$ helm list -A
+veselchak@debian:~/belhard-final$ `helm list -A`
+```
 NAME       	NAMESPACE  	REVISION	UPDATED                                	STATUS  	CHART                	APP VERSION
 traefik    	kube-system	1       	2022-08-01 13:23:04.499198587 +0000 UTC	deployed	traefik-10.19.300    	2.6.2      
 traefik-crd	kube-system	1       	2022-08-01 13:22:44.342046166 +0000 UTC	deployed	traefik-crd-10.19.300	           
 wordpress  	wordpress  	1       	2022-08-01 18:07:17.012071378 +0300 MSK	deployed	wordpress-15.0.11    	6.0.1
+```
 
 Создал namespace с именем wordpress:
-k3s kubectl create namespace wordpress
+`k3s kubectl create namespace wordpress`
 
 Вывод на besureman.ru:
-sudo k3s kubectl get namespace:
+`sudo k3s kubectl get namespace`:
+```
 NAME              STATUS   AGE
 default           Active   31h
 kube-system       Active   31h
 kube-public       Active   31h
 kube-node-lease   Active   31h
 wordpress         Active   26h
+```
 
 Установил helm chart из репозитория bitnami
 helm install wordpress bitnami/wordpress -n wordpress
