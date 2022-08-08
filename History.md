@@ -1,6 +1,6 @@
 Установил k3sup
-curl -sLS https://get.k3sup.dev | sh
-sudo install k3sup /usr/local/bin/
+`curl -sLS https://get.k3sup.dev | sh`
+`sudo install k3sup /usr/local/bin/`
 
 
 Установил k3s на inteliventi.com через k3sup:
