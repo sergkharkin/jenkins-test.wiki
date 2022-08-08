@@ -44,23 +44,30 @@ wordpress         Active   26h
 ```
 
 Установил helm chart из репозитория bitnami
-helm install wordpress bitnami/wordpress -n wordpress
+`helm install wordpress bitnami/wordpress -n wordpress`
 
-helm list -n wordpress (на sergkharkin.ru)
+`helm list -n wordpress` (на sergkharkin.ru)
+```
 NAME     	NAMESPACE	REVISION	UPDATED                                	STATUS  	CHART            	APP VERSION
 wordpress	wordpress	1       	2022-08-01 18:07:17.012071378 +0300 MSK	deployed	wordpress-15.0.11	6.0.1 
+```
 
-sudo k3s kubectl get pods -n wordpress (на besureman.ru):
+`sudo k3s kubectl get pods -n wordpress` (на besureman.ru):
+```
 NAME                         READY   STATUS    RESTARTS   AGE
 wordpress-mariadb-0          1/1     Running   0          26h
 wordpress-686f49b956-686ml   1/1     Running   0          26h
+```
 
-k3s kubectl get pods -n wordpress (на sergkharkin.ru):
+`k3s kubectl get pods -n wordpress` (на sergkharkin.ru):
+```
 NAME                         READY   STATUS    RESTARTS   AGE
 wordpress-mariadb-0          1/1     Running   0          26h
 wordpress-686f49b956-686ml   1/1     Running   0          26h
+```
 
-veselchak@debian:~/belhard-final$ k3s kubectl get pods -A
+veselchak@debian:~/belhard-final$ `k3s kubectl get pods -A`
+```
 NAMESPACE     NAME                                      READY   STATUS      RESTARTS      AGE
 kube-system   helm-install-traefik-crd-fgnx2            0/1     Completed   0             31h
 kube-system   helm-install-traefik-dsmxj                0/1     Completed   2             31h
@@ -74,24 +81,30 @@ kube-system   svclb-wordpress-31d84060-qn8zt            0/2     Pending     0   
 kube-system   svclb-wordpress-31d84060-2nc5b            0/2     Pending     0             26h
 wordpress     wordpress-mariadb-0                       1/1     Running     0             26h
 wordpress     wordpress-686f49b956-686ml                1/1     Running     0             26h
+```
 
-sudo k3s kubectl get pods -n wordpress (на besureman.ru):
+`sudo k3s kubectl get pods -n wordpress` (на besureman.ru):
 
-
+```
 k3s kubectl get replicaset -n wordpress
 NAME                   DESIRED   CURRENT   READY   AGE
 wordpress-686f49b956   1         1         1       3d3h
+```
 
 Увеличил количество реплик
-k3s kubectl scale --replicas=2 deployment/wordpress -n wordpress
+`k3s kubectl scale --replicas=2 deployment/wordpress -n wordpress`
 
-k3s kubectl get replicaset -n wordpress
+`k3s kubectl get replicaset -n wordpress`
+```
 NAME                   DESIRED   CURRENT   READY   AGE
 wordpress-686f49b956   2         2         2       3d3h
+```
 
-k3s kubectl get pods -n wordpress
+`k3s kubectl get pods -n wordpress`
+```
 NAME                         READY   STATUS    RESTARTS      AGE
 wordpress-mariadb-0          1/1     Running   0             3d3h
 wordpress-686f49b956-686ml   1/1     Running   1 (33h ago)   3d3h
 wordpress-686f49b956-6h4mc   1/1     Running   0             41s
+```
 
