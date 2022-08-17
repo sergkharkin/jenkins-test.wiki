@@ -108,3 +108,22 @@ wordpress-686f49b956-686ml   1/1     Running   1 (33h ago)   3d3h
 wordpress-686f49b956-6h4mc   1/1     Running   0             41s
 ```
 
+besureman.ru:
+sudo k3s kubectl get all -n wordpress
+NAME                             READY   STATUS    RESTARTS       AGE
+pod/wordpress-mariadb-0          1/1     Running   1 (2d4h ago)   16d
+pod/wordpress-686f49b956-686ml   1/1     Running   17 (13h ago)   16d
+pod/wordpress-686f49b956-6h4mc   1/1     Running   16 (13h ago)   13d
+
+NAME                        TYPE           CLUSTER-IP      EXTERNAL-IP   PORT(S)                      AGE
+service/wordpress-mariadb   ClusterIP      10.43.149.151   <none>        3306/TCP                     16d
+service/wordpress           LoadBalancer   10.43.106.31    <pending>     80:31518/TCP,443:32457/TCP   16d
+
+NAME                        READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/wordpress   2/2     2            2           16d
+
+NAME                                   DESIRED   CURRENT   READY   AGE
+replicaset.apps/wordpress-686f49b956   2         2         2       16d
+
+NAME                                 READY   AGE
+statefulset.apps/wordpress-mariadb   1/1     16d
